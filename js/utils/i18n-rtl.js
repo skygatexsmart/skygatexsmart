@@ -52,6 +52,39 @@ const AR_TEXT = {
   'Demonstration Records Only: Customer records live in session memory (not localStorage) and are scoped by company ID for future isolation.':
     'سجلات تجريبية فقط: تحفظ بيانات العملاء في ذاكرة الجلسة (وليست في التخزين المحلي) ويتم فصلها حسب الشركة للاستخدام المستقبلي.',
   'Add Customer': 'إضافة عميل',
+  'All Types': 'جميع الأنواع',
+  'All Statuses': 'جميع الحالات',
+  'Export Demo CSV': 'تصدير CSV تجريبي',
+  'Customer Record': 'سجل العميل',
+  'Company scope (demo)': 'نطاق الشركة (تجريبي)',
+  'Customer type': 'نوع العميل',
+  'Company or individual name *': 'اسم الشركة أو الفرد *',
+  'Contact person': 'جهة الاتصال',
+  'Telephone': 'الهاتف',
+  'Mobile': 'الجوال',
+  'Emirate': 'الإمارة',
+  'Country': 'الدولة',
+  'TRN': 'رقم التسجيل الضريبي',
+  'Credit limit (AED)': 'حد الائتمان (درهم)',
+  'Payment terms': 'شروط الدفع',
+  'Payment Terms': 'شروط الدفع',
+  'Setup Completion': 'نسبة اكتمال الإعداد',
+  'Missing Information Indicators': 'مؤشرات المعلومات الناقصـة',
+  'Business Information': 'معلومات العمل',
+  'Contact Information': 'معلومات الاتصال',
+  'Legal company name *': 'الاسم القانوني للشركة *',
+  'Trading name': 'الاسم التجاري',
+  'Business category': 'فئة النشاط',
+  'Legal structure': 'الشكل القانوني',
+  'Trade licence number': 'رقم الرخصة التجارية',
+  'Licensing authority': 'جهة الترخيص',
+  'Company Logo (Preview Only)': 'شعار الشركة (معاينة فقط)',
+  'Remove Logo': 'إزالة الشعار',
+  'New Company Draft': 'مسودة شركة جديدة',
+  'Step 1 of 4': 'الخطوة 1 من 4',
+  'Step 2 of 4': 'الخطوة 2 من 4',
+  'Step 3 of 4': 'الخطوة 3 من 4',
+  'Step 4 of 4': 'الخطوة 4 من 4',
   'Export CSV': 'تصدير CSV',
   'Search ID, name, contact...': 'البحث بالرقم أو الاسم أو جهة الاتصال...',
   'Search': 'بحث',
@@ -107,8 +140,18 @@ function translateTextNode(node, locale) {
   if (!ORIGINAL_TEXT.has(node)) ORIGINAL_TEXT.set(node, node.nodeValue);
   const original = ORIGINAL_TEXT.get(node);
   if (locale === 'ar') {
-    const key = original.trim();
-    if (AR_TEXT[key]) node.nodeValue = original.replace(key, AR_TEXT[key]);
+    let translated = original;
+    Object.entries(AR_TEXT)
+      .sort(([a], [b]) => b.length - a.length)
+      .forEach(([key, value]) => {
+        if (!key) return;
+        if (key.length <= 3) {
+          translated = translated.replace(new RegExp(`(^|[^\\p{L}\\p{N}_])${key}([^\\p{L}\\p{N}_]|$)`, 'gu'), (match) => match.replace(key, value));
+        } else {
+          translated = translated.split(key).join(value);
+        }
+      });
+    node.nodeValue = translated;
   } else {
     node.nodeValue = original;
   }

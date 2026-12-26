@@ -250,3 +250,31 @@
     align-items: stretch;
   }
 }
+
+.app-content .card,
+.app-content .dashboard-grid-2,
+.app-content .toolbar-bar {
+  min-width: 0;
+}
+
+.app-content table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.app-content .card {
+  background: var(--color-surface);
+}
+
+.toolbar-bar .top-controls {
+  min-width: 0;
+}
+
+[dir="rtl"] .app-shell {
+  direction: rtl;
+}
+
+[dir="rtl"] #sidebar {
+  border-right: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
