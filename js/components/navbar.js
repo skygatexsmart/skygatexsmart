@@ -8,6 +8,13 @@ export function renderNavbar(container, {
 } = {}) {
   if (!container) return;
 
+  let savedLocale = null;
+  try {
+    savedLocale = window.localStorage.getItem('skygatex_locale');
+  } catch {}
+  if (savedLocale && document.documentElement.getAttribute('lang') !== savedLocale) {
+    applyLocaleDirection(savedLocale);
+  }
   const currentLocale = document.documentElement.getAttribute('lang') === 'ar' ? 'ar' : 'en';
   const trail = breadcrumbs.map((b) => `<span>${escapeHtml(b)}</span>`).join(' / ');
 
