@@ -48,3 +48,5 @@ export const PLANS_CONFIG = [
     ]
   }
 ];
+
+export const PLANS = PLANS_CONFIG;
