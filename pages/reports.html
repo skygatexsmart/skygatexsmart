@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reports — Sky GateX Smart Business</title>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/forms.css" />
+  <link rel="stylesheet" href="../css/tables.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/print.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="app-shell">
+    <aside id="sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <div class="app-main">
+      <header id="navbar"></header>
+
+      <main id="main-content" class="app-content stack-lg">
+        <div class="dashboard-banner" role="note">
+          Preliminary Demonstration Reports: Figures are for internal review only and MUST be verified by a qualified UAE tax advisor before any FTA / EmaraTax VAT return filing.
+        </div>
+
+        <section class="card toolbar-bar no-print">
+          <div class="top-controls">
+            <select id="company-filter" class="select" aria-label="Filter by company" style="width:auto;"></select>
+            <input id="period-filter" type="month" class="input" aria-label="Filter by month" style="width:auto;" />
+          </div>
+          <div class="top-controls">
+            <button id="export-report-csv-btn" type="button" class="btn btn-outline btn-sm">Export CSV</button>
+            <button id="print-report-btn" type="button" class="btn btn-gold btn-sm">Print Report</button>
+          </div>
+        </section>
+
+        <section class="card stack-md">
+          <div id="report-tabs" class="filter-group no-print" role="tablist" aria-label="Report sections"></div>
+          <div id="report-kpis" class="dashboard-grid-2" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));"></div>
+          <div id="report-table"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toast-region"></div>
+  <script type="module" src="../js/modules/reports.js"></script>
+</body>
+</html>

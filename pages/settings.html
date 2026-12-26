@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings — Sky GateX Smart Business</title>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/forms.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/print.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="app-shell">
+    <aside id="sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <div class="app-main">
+      <header id="navbar"></header>
+
+      <main id="main-content" class="app-content stack-lg">
+        <div class="dashboard-banner" role="note">
+          Billing &amp; Subscription Notice: Payment processing is NOT connected in this stage. Plan selections are local demonstration previews only.
+        </div>
+
+        <section class="dashboard-grid-2">
+          <form id="profile-form" class="card stack-md" novalidate>
+            <h2 style="margin:0;font-size:1.1rem;">Account Profile</h2>
+            <div class="field">
+              <label for="prof-name">Full name</label>
+              <input id="prof-name" name="fullName" type="text" class="input" />
+            </div>
+            <div class="field">
+              <label for="prof-email">Email</label>
+              <input id="prof-email" name="email" type="email" class="input" />
+            </div>
+            <div class="field">
+              <label for="prof-role">Role</label>
+              <input id="prof-role" name="role" type="text" class="input" readonly />
+            </div>
+            <div class="field">
+              <label for="prof-phone">Phone</label>
+              <input id="prof-phone" name="phone" type="tel" class="input" />
+            </div>
+            <button type="submit" class="btn btn-gold btn-sm">Save Profile</button>
+          </form>
+
+          <form id="preferences-form" class="card stack-md" novalidate>
+            <h2 style="margin:0;font-size:1.1rem;">Workspace Preferences</h2>
+            <div class="field">
+              <label for="pref-theme">Theme</label>
+              <select id="pref-theme" name="theme" class="select">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pref-currency">Default currency</label>
+              <select id="pref-currency" name="defaultCurrency" class="select">
+                <option value="AED">AED (UAE Dirham)</option>
+                <option value="USD">USD</option>
+                <option value="EUR">EUR</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pref-fy">Fiscal year start</label>
+              <select id="pref-fy" name="fiscalYearStart" class="select">
+                <option value="January">January</option>
+                <option value="April">April</option>
+                <option value="July">July</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pref-vat">VAT filing schedule (demo)</label>
+              <input id="pref-vat" name="vatFilingFrequency" type="text" class="input" />
+            </div>
+            <button type="submit" class="btn btn-gold btn-sm">Save Preferences</button>
+          </form>
+        </section>
+
+        <section class="card stack-md">
+          <div class="toolbar-bar">
+            <h2 style="margin:0;font-size:1.1rem;">Subscription Plans (Preview)</h2>
+            <span id="current-plan-badge" class="badge badge-info">Loading plan...</span>
+          </div>
+          <div id="plans-grid" class="grid-3"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toast-region"></div>
+  <script type="module" src="../js/modules/settings.js"></script>
+</body>
+</html>

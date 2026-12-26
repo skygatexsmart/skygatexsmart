@@ -1,0 +1,53 @@
+import { escapeHtml } from '../utils/sanitize.js';
+import { applyLocaleDirection } from '../utils/i18n-rtl.js';
+
+export function renderNavbar(container, {
+  title = 'Workspace',
+  breadcrumbs = [],
+  onToggleSidebar = null
+} = {}) {
+  if (!container) return;
+
+  const currentLocale = document.documentElement.getAttribute('lang') === 'ar' ? 'ar' : 'en';
+  const trail = breadcrumbs.map((b) => `<span>${escapeHtml(b)}</span>`).join(' / ');
+
+  container.innerHTML = `
+    <div class="navbar-inner toolbar-bar">
+      <div class="top-controls">
+        <button
+          type="button"
+          class="btn btn-outline btn-sm"
+          data-toggle-sidebar
+          aria-label="Toggle navigation menu"
+        >
+          Menu
+        </button>
+        <div>
+          <div class="text-muted" style="font-size:0.78rem;">${trail}</div>
+          <h1 style="margin:0;font-size:1.15rem;">${escapeHtml(title)}</h1>
+        </div>
+      </div>
+      <div class="top-controls">
+        <button
+          type="button"
+          class="btn btn-outline btn-sm"
+          data-locale-toggle
+          aria-pressed="${currentLocale === 'ar'}"
+        >
+          ${currentLocale === 'ar' ? 'EN (LTR)' : 'العربية (RTL)'}
+        </button>
+      </div>
+    </div>
+  `;
+
+  container.querySelector('[data-toggle-sidebar]')?.addEventListener('click', () => {
+    onToggleSidebar?.();
+  });
+
+  const localeBtn = container.querySelector('[data-locale-toggle]');
+  localeBtn?.addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('lang') === 'ar' ? 'en' : 'ar';
+    applyLocaleDirection(next);
+    renderNavbar(container, { title, breadcrumbs, onToggleSidebar });
+  });
+}

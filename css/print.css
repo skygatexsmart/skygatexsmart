@@ -1,0 +1,24 @@
+@media print {
+  .app-sidebar,
+  .app-navbar,
+  .sidebar-backdrop,
+  .toast-region,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #FFFFFF;
+    color: #000000;
+  }
+
+  .app-content {
+    padding: 0;
+  }
+
+  .card,
+  .table-wrap {
+    box-shadow: none;
+    border-color: #CBD5E1;
+  }
+}

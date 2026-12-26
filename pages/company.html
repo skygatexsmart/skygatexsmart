@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Company Profile &amp; Onboarding — Sky GateX Smart Business</title>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/forms.css" />
+  <link rel="stylesheet" href="../css/tables.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/print.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="app-shell">
+    <aside id="sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <div class="app-main">
+      <header id="navbar"></header>
+
+      <main id="main-content" class="app-content stack-lg">
+        <div class="dashboard-banner" role="note">
+          Session Memory Only: Sensitive trade licence and TRN fields are not saved in localStorage and are not verified against UAE authorities.
+        </div>
+
+        <section class="card toolbar-bar">
+          <div class="top-controls">
+            <label for="company-selector" style="font-size:0.875rem;font-weight:600;">Active Company (UI selector only)</label>
+            <select id="company-selector" class="select" style="width:auto;min-width:260px;"></select>
+          </div>
+          <div class="top-controls">
+            <span id="step-indicator" class="badge badge-info">Step 1 of 4</span>
+            <button id="new-company-btn" type="button" class="btn btn-gold btn-sm">+ New Company Draft</button>
+          </div>
+        </section>
+
+        <section class="dashboard-grid-2">
+          <article class="card stack-sm">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <h2 style="margin:0;font-size:1.1rem;">Setup Completion</h2>
+              <strong id="completion-text">0%</strong>
+            </div>
+            <div class="bar-track">
+              <div id="completion-bar" class="bar-fill-revenue" style="width:0%;"></div>
+            </div>
+          </article>
+
+          <article class="card stack-sm">
+            <h2 style="margin:0;font-size:1.1rem;">Missing Information Indicators</h2>
+            <ul id="missing-fields-list" style="margin:0;padding-inline-start:1.2rem;font-size:0.875rem;" class="text-muted"></ul>
+          </article>
+        </section>
+
+        <form id="company-wizard-form" class="card stack-lg" novalidate>
+          <div data-step="1" class="stack-md">
+            <h2 style="margin:0;font-size:1.2rem;">1. Business Information</h2>
+            <div class="dashboard-grid-2">
+              <div class="field">
+                <label for="legalName">Legal company name *</label>
+                <input id="legalName" name="legalName" type="text" class="input" required />
+              </div>
+              <div class="field">
+                <label for="tradingName">Trading name</label>
+                <input id="tradingName" name="tradingName" type="text" class="input" />
+              </div>
+              <div class="field">
+                <label for="category">Business category</label>
+                <select id="category" name="category" class="select">
+                  <option value="Construction & Contracting">Construction &amp; Contracting</option>
+                  <option value="Engineering Consultancy">Engineering Consultancy</option>
+                  <option value="Maintenance & Technical Services">Maintenance &amp; Technical Services</option>
+                  <option value="Trading">Trading</option>
+                  <option value="Interior Design">Interior Design</option>
+                  <option value="Digital & Professional Services">Digital &amp; Professional Services</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="legalStructure">Legal structure</label>
+                <select id="legalStructure" name="legalStructure" class="select">
+                  <option value="LLC">LLC</option>
+                  <option value="Sole Establishment">Sole Establishment</option>
+                  <option value="Civil Company">Civil Company</option>
+                  <option value="Free Zone Entity">Free Zone Entity</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="tradeLicenceNumber">Trade licence number</label>
+                <input id="tradeLicenceNumber" name="tradeLicenceNumber" type="text" class="input" />
+              </div>
+              <div class="field">
+                <label for="licensingAuthority">Licensing authority</label>
+                <input id="licensingAuthority" name="licensingAuthority" type="text" class="input" placeholder="e.g., DED, SEDD, DMCC" />
+              </div>
+            </div>
+
+            <div class="card stack-sm" style="background:var(--color-surface-subtle);">
+              <label for="logo-file" style="font-weight:600;">Company Logo (Preview Only)</label>
+              <input id="logo-file" name="logoFile" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="input" />
+              <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+                <img id="logo-preview" alt="Company logo preview" hidden style="max-height:64px;border-radius:6px;border:1px solid var(--color-border);" />
+                <span id="logo-empty" class="text-muted" style="font-size:0.85rem;"></span>
+                <button id="remove-logo-btn" type="button" class="btn btn-outline btn-sm" disabled>Remove Logo</button>
+              </div>
+            </div>
+          </div>
+
+          <div data-step="2" class="stack-md" hidden>
+            <h2 style="margin:0;font-size:1.2rem;">2. Contact Information</h2>
+            <div class="dashboard-grid-2">
+              <div class="field">
+                <label for="emirate">Emirate</label>
+                <select id="emirate" name="emirate" class="select">
+                  <option value="Dubai">Dubai</option>
+                  <option value="Abu Dhabi">Abu Dhabi</option>
+                  <option value="Sharjah">Sharjah</option>
+                  <option value="Ajman">Ajman</option>
+                  <option value="Ras Al Khaimah">Ras Al Khaimah</option>
+                  <option value="Fujairah">Fujairah</option>
+                  <option value="Umm Al Quwain">Umm Al Quwain</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="telephone">Telephone</label>
+                <input id="telephone" name="telephone" type="tel" class="input" />
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" class="input" />
+              </div>
+              <div class="field">
+                <label for="website">Website</label>
+                <input id="website" name="website" type="url" class="input" placeholder="https://" />
+              </div>
+              <div class="field" style="grid-column:1 / -1;">
+                <label for="address">Address</label>
+                <textarea id="address" name="address" rows="2" class="textarea"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div data-step="3" class="stack-md" hidden>
+            <h2 style="margin:0;font-size:1.2rem;">3. Financial &amp; Tax Settings</h2>
+            <div class="dashboard-grid-2">
+              <div class="field">
+                <label for="currency">Currency</label>
+                <input id="currency" name="currency" type="text" class="input" value="AED" />
+              </div>
+              <div class="field">
+                <label for="financialYear">Financial year</label>
+                <input id="financialYear" name="financialYear" type="text" class="input" value="Jan - Dec" />
+              </div>
+              <div class="field">
+                <label for="vatRegistered">VAT registration status</label>
+                <select id="vatRegistered" name="vatRegistered" class="select">
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
+                  <option value="Pending">Pending</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="trn">Tax registration number (TRN)</label>
+                <input id="trn" name="trn" type="text" class="input" placeholder="15-digit TRN (unverified demo)" />
+              </div>
+              <div class="field">
+                <label for="invoicePrefix">Invoice numbering prefix</label>
+                <input id="invoicePrefix" name="invoicePrefix" type="text" class="input" value="INV-" />
+              </div>
+              <div class="field">
+                <label for="quotationPrefix">Quotation numbering prefix</label>
+                <input id="quotationPrefix" name="quotationPrefix" type="text" class="input" value="QTN-" />
+              </div>
+            </div>
+          </div>
+
+          <div data-step="4" class="stack-md" hidden>
+            <h2 style="margin:0;font-size:1.2rem;">4. Review &amp; Confirmation</h2>
+            <div id="company-summary-view" class="card" style="background:var(--color-surface-subtle);"></div>
+          </div>
+
+          <div class="toolbar-bar">
+            <div class="filter-group">
+              <button id="step-prev-btn" type="button" class="btn btn-outline" disabled>Previous</button>
+              <button id="step-next-btn" type="button" class="btn btn-primary">Next Step</button>
+            </div>
+            <button id="save-company-btn" type="submit" class="btn btn-gold" hidden>Save Company Profile</button>
+          </div>
+          <p id="wizard-status" class="text-muted" style="margin:0;font-size:0.9rem;" role="status" aria-live="polite"></p>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toast-region"></div>
+  <script type="module" src="../js/modules/company.js"></script>
+</body>
+</html>

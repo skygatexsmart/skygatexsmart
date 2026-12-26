@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customers — Sky GateX Smart Business</title>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/forms.css" />
+  <link rel="stylesheet" href="../css/tables.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/print.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="app-shell">
+    <aside id="sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <div class="app-main">
+      <header id="navbar"></header>
+
+      <main id="main-content" class="app-content stack-lg">
+        <div class="dashboard-banner" role="note">
+          Demonstration Records Only: Customer records live in session memory (not localStorage) and are scoped by company ID for future isolation.
+        </div>
+
+        <section class="card toolbar-bar">
+          <div class="top-controls">
+            <select id="company-filter" class="select" aria-label="Filter by company" style="width:auto;"></select>
+            <input id="customer-search" type="search" class="input" placeholder="Search ID, name, contact..." style="width:220px;" />
+            <select id="type-filter" class="select" aria-label="Filter by customer type" style="width:auto;">
+              <option value="">All Types</option>
+              <option value="Individual">Individual</option>
+              <option value="Company">Company</option>
+              <option value="Government entity">Government entity</option>
+              <option value="Other">Other</option>
+            </select>
+            <select id="status-filter" class="select" aria-label="Filter by status" style="width:auto;">
+              <option value="">All Statuses</option>
+              <option value="Active">Active</option>
+              <option value="Archived">Archived</option>
+            </select>
+          </div>
+          <div class="top-controls">
+            <button id="export-csv-btn" type="button" class="btn btn-outline btn-sm">Export Demo CSV</button>
+            <button id="add-customer-btn" type="button" class="btn btn-gold btn-sm">+ Add Customer</button>
+          </div>
+        </section>
+
+        <section id="customer-form-card" class="card stack-md" hidden>
+          <h2 style="margin:0;font-size:1.15rem;">Customer Record</h2>
+          <form id="customer-form" class="stack-md" novalidate>
+            <input type="hidden" name="id" />
+            <div class="dashboard-grid-2">
+              <div class="field">
+                <label for="cus-company">Company scope (demo)</label>
+                <select id="cus-company" name="companyId" class="select">
+                  <option value="cmp-1">Al Noor Contracting LLC (Demo)</option>
+                  <option value="cmp-2">Gulf Pulse MEP Services (Demo)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="cus-type">Customer type</label>
+                <select id="cus-type" name="type" class="select">
+                  <option value="Company">Company</option>
+                  <option value="Individual">Individual</option>
+                  <option value="Government entity">Government entity</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="cus-name">Company or individual name *</label>
+                <input id="cus-name" name="name" type="text" class="input" required />
+              </div>
+              <div class="field">
+                <label for="cus-contact">Contact person</label>
+                <input id="cus-contact" name="contactPerson" type="text" class="input" />
+              </div>
+              <div class="field">
+                <label for="cus-email">Email</label>
+                <input id="cus-email" name="email" type="email" class="input" />
+              </div>
+              <div class="field">
+                <label for="cus-tel">Telephone</label>
+                <input id="cus-tel" name="telephone" type="tel" class="input" />
+              </div>
+              <div class="field">
+                <label for="cus-mobile">Mobile</label>
+                <input id="cus-mobile" name="mobile" type="tel" class="input" />
+              </div>
+              <div class="field">
+                <label for="cus-emirate">Emirate</label>
+                <input id="cus-emirate" name="emirate" type="text" class="input" value="Dubai" />
+              </div>
+              <div class="field">
+                <label for="cus-country">Country</label>
+                <input id="cus-country" name="country" type="text" class="input" value="United Arab Emirates" />
+              </div>
+              <div class="field">
+                <label for="cus-licence">Trade licence number</label>
+                <input id="cus-licence" name="tradeLicenceNumber" type="text" class="input" />
+              </div>
+              <div class="field">
+                <label for="cus-trn">Tax registration number (TRN)</label>
+                <input id="cus-trn" name="trn" type="text" class="input" />
+              </div>
+              <div class="field">
+                <label for="cus-terms">Payment terms</label>
+                <input id="cus-terms" name="paymentTerms" type="text" class="input" value="Net 30" />
+              </div>
+              <div class="field">
+                <label for="cus-limit">Credit limit (AED)</label>
+                <input id="cus-limit" name="creditLimit" type="number" min="0" step="0.01" class="input" value="0" />
+              </div>
+              <div class="field">
+                <label for="cus-address">Address</label>
+                <input id="cus-address" name="address" type="text" class="input" />
+              </div>
+              <div class="field" style="grid-column:1 / -1;">
+                <label for="cus-notes">Notes</label>
+                <textarea id="cus-notes" name="notes" rows="2" class="textarea"></textarea>
+              </div>
+            </div>
+            <div class="filter-group">
+              <button type="submit" class="btn btn-gold btn-sm">Save Customer</button>
+              <button id="cancel-customer-btn" type="button" class="btn btn-outline btn-sm">Cancel</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card stack-md">
+          <div id="customers-table"></div>
+          <div id="customers-pagination"></div>
+        </section>
+
+        <section id="customer-detail-card" class="card" hidden></section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toast-region"></div>
+  <script type="module" src="../js/modules/customers.js"></script>
+</body>
+</html>

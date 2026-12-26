@@ -1,0 +1,49 @@
+name: Sky GateX CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run static QA invariants
+        run: npm run qa
+
+      - name: Build production bundle
+        run: npm run build
+        env:
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+
+      - name: Run Playwright smoke check against preview
+        run: |
+          npx --yes playwright@1.49.0 install --with-deps chromium
+          npx vite preview --port 4173 &
+          SERVER_PID=$!
+          npx --yes playwright@1.49.0 test tests/smoke.spec.mjs --base-url=http://localhost:4173
+          TEST_EXIT=$?
+          kill $SERVER_PID || true
+          exit $TEST_EXIT
+
+      - name: Upload dist artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sky-gatex-dist
+          path: dist/
+          retention-days: 7

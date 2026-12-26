@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — Sky GateX Smart Business</title>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/forms.css" />
+  <link rel="stylesheet" href="../css/auth.css" />
+</head>
+<body>
+  <main class="auth-page">
+    <section class="auth-brand-panel">
+      <div>
+        <a href="../index.html" style="color:#D4AF37;text-decoration:none;font-weight:700;">← Back to Landing Page</a>
+        <h1>Sky GateX Smart Business</h1>
+        <p>Manage Your Business Smarter. Project-based financial clarity for UAE SMEs.</p>
+      </div>
+      <small style="color:#94A3B8;">Sky GateX Technology • Default currency: AED</small>
+    </section>
+
+    <section class="auth-form-panel">
+      <div class="auth-card">
+        <div class="auth-demo-notice" role="note">
+          Demonstration Interface Only: No real authentication or session is active yet.
+        </div>
+        <h2 style="margin:0 0 1rem;">Sign In</h2>
+
+        <form data-auth-form data-auth-mode="login" class="stack-md" novalidate>
+          <div class="field">
+            <label for="login-email">Email address</label>
+            <input id="login-email" name="email" type="email" class="input" autocomplete="email" aria-describedby="login-email-err" required />
+            <span id="login-email-err" class="field-error" role="alert"></span>
+          </div>
+
+          <div class="field">
+            <label for="login-password">Password</label>
+            <div class="password-row">
+              <input id="login-password" name="password" type="password" class="input" autocomplete="current-password" aria-describedby="login-pass-err" required />
+              <button type="button" class="btn btn-outline btn-sm" data-toggle-password="login-password" aria-pressed="false">Show</button>
+            </div>
+            <span id="login-pass-err" class="field-error" role="alert"></span>
+          </div>
+
+          <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.875rem;">
+            <input type="checkbox" name="rememberEmail" />
+            Remember email preference (never stores passwords)
+          </label>
+
+          <button type="submit" class="btn btn-gold" style="width:100%;">Sign In (Demo)</button>
+          <p class="auth-status" data-auth-status role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="auth-links">
+          <a href="./forgot-password.html">Forgot password?</a>
+          <a href="./register.html">Create account</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="../js/modules/auth.js"></script>
+</body>
+</html>

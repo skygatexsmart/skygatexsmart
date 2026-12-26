@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expenses — Sky GateX Smart Business</title>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/forms.css" />
+  <link rel="stylesheet" href="../css/tables.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/print.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="app-shell">
+    <aside id="sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <div class="app-main">
+      <header id="navbar"></header>
+
+      <main id="main-content" class="app-content stack-lg">
+        <div class="dashboard-banner" role="note">
+          VAT &amp; Receipt Notice: Input VAT is NOT automatically assumed recoverable. Receipts are previewed locally only (future Supabase Storage).
+        </div>
+
+        <section class="card toolbar-bar">
+          <div class="top-controls">
+            <select id="company-filter" class="select" aria-label="Filter by company" style="width:auto;"></select>
+            <select id="category-filter" class="select" aria-label="Filter by category" style="width:auto;"></select>
+            <select id="project-filter" class="select" aria-label="Filter by project" style="width:auto;"></select>
+            <input id="expense-search" type="search" class="input" placeholder="Search supplier, ID, ref..." style="width:200px;" />
+          </div>
+          <button id="add-expense-btn" type="button" class="btn btn-gold btn-sm">+ Add Expense</button>
+        </section>
+
+        <section id="expense-kpis" class="dashboard-grid-2" style="grid-template-columns:repeat(4,minmax(0,1fr));"></section>
+
+        <section id="expense-form-card" class="card stack-md" hidden>
+          <h2 style="margin:0;font-size:1.15rem;">Expense Record</h2>
+          <form id="expense-form" class="stack-md" novalidate>
+            <input type="hidden" name="id" />
+            <div class="dashboard-grid-2">
+              <div class="field">
+                <label for="exp-company">Company</label>
+                <select id="exp-company" name="companyId" class="select"></select>
+              </div>
+              <div class="field">
+                <label for="exp-project">Project</label>
+                <select id="exp-project" name="projectId" class="select"></select>
+              </div>
+              <div class="field">
+                <label for="exp-supplier">Supplier *</label>
+                <input id="exp-supplier" name="supplier" type="text" class="input" required />
+              </div>
+              <div class="field">
+                <label for="exp-category">Category</label>
+                <select id="exp-category" name="category" class="select"></select>
+              </div>
+              <div class="field">
+                <label for="exp-date">Expense date</label>
+                <input id="exp-date" name="expenseDate" type="date" class="input" />
+              </div>
+              <div class="field">
+                <label for="exp-due">Due date</label>
+                <input id="exp-due" name="dueDate" type="date" class="input" />
+              </div>
+              <div class="field">
+                <label for="exp-before-vat">Amount before VAT (AED)</label>
+                <input id="exp-before-vat" name="amountBeforeVat" type="number" min="0" step="0.01" class="input" value="0" />
+              </div>
+              <div class="field">
+                <label for="exp-vat">VAT amount (AED)</label>
+                <input id="exp-vat" name="vatAmount" type="number" min="0" step="0.01" class="input" value="0" />
+              </div>
+              <div class="field">
+                <label for="exp-vat-review">VAT recoverability review</label>
+                <select id="exp-vat-review" name="vatReviewStatus" class="select">
+                  <option value="Needs review">Needs review</option>
+                  <option value="Non-recoverable / Excluded">Non-recoverable / Excluded</option>
+                  <option value="Pending accountant check">Pending accountant check</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="exp-method">Payment method</label>
+                <select id="exp-method" name="paymentMethod" class="select">
+                  <option value="Bank transfer">Bank transfer</option>
+                  <option value="Cash">Cash</option>
+                  <option value="Cheque">Cheque</option>
+                  <option value="Card">Card</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="exp-ref">Reference</label>
+                <input id="exp-ref" name="reference" type="text" class="input" />
+              </div>
+              <div class="field">
+                <label for="exp-receipt">Receipt (local preview only)</label>
+                <input id="exp-receipt" type="file" accept="image/*,.pdf" class="input" />
+                <span id="exp-receipt-name" class="field-hint">No receipt selected.</span>
+                <img id="exp-receipt-preview" alt="Receipt preview" hidden style="max-height:90px;border-radius:6px;margin-top:0.35rem;" />
+              </div>
+              <div class="field" style="grid-column:1 / -1;">
+                <label for="exp-desc">Description</label>
+                <input id="exp-desc" name="description" type="text" class="input" />
+              </div>
+              <div class="field" style="grid-column:1 / -1;">
+                <label for="exp-notes">Notes</label>
+                <textarea id="exp-notes" name="notes" rows="2" class="textarea"></textarea>
+              </div>
+            </div>
+            <div class="filter-group">
+              <button type="submit" class="btn btn-gold btn-sm">Save Expense</button>
+              <button id="cancel-expense-btn" type="button" class="btn btn-outline btn-sm">Cancel</button>
+            </div>
+          </form>
+        </section>
+
+        <section id="expense-breakdowns" class="grid-3"></section>
+
+        <section class="card">
+          <div id="expenses-table"></div>
+        </section>
+
+        <section id="expense-detail-card" class="card" hidden></section>
+        <div id="payment-modal-host" hidden></div>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toast-region"></div>
+  <script type="module" src="../js/modules/expenses.js"></script>
+</body>
+</html>

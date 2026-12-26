@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payments — Sky GateX Smart Business</title>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/forms.css" />
+  <link rel="stylesheet" href="../css/tables.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/print.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="app-shell">
+    <aside id="sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <div class="app-main">
+      <header id="navbar"></header>
+
+      <main id="main-content" class="app-content stack-lg">
+        <div class="dashboard-banner" role="note">
+          Cash Flow vs. Profit: Net cash movement (incoming minus outgoing) is NOT the same as accrual net profit or taxable income.
+        </div>
+
+        <section class="card toolbar-bar">
+          <div class="top-controls">
+            <select id="company-filter" class="select" aria-label="Filter by company" style="width:auto;"></select>
+            <select id="direction-filter" class="select" aria-label="Filter by direction" style="width:auto;">
+              <option value="">All Directions</option>
+              <option value="Incoming">Incoming</option>
+              <option value="Outgoing">Outgoing</option>
+            </select>
+            <select id="method-filter" class="select" aria-label="Filter by method" style="width:auto;"></select>
+            <input id="payment-search" type="search" class="input" placeholder="Search party, ref, ID..." style="width:200px;" />
+          </div>
+          <button id="add-payment-btn" type="button" class="btn btn-gold btn-sm">+ Record Payment</button>
+        </section>
+
+        <section id="cashflow-kpis" class="grid-3"></section>
+
+        <section id="payment-form-card" class="card stack-md" hidden>
+          <h2 style="margin:0;font-size:1.15rem;">Record Payment</h2>
+          <form id="payment-form" class="stack-md" novalidate>
+            <div class="dashboard-grid-2">
+              <div class="field">
+                <label for="pay-company">Company</label>
+                <select id="pay-company" name="companyId" class="select"></select>
+              </div>
+              <div class="field">
+                <label for="pay-direction">Direction</label>
+                <select id="pay-direction" name="direction" class="select">
+                  <option value="Incoming">Incoming</option>
+                  <option value="Outgoing">Outgoing</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="pay-target-type">Allocate to</label>
+                <select id="pay-target-type" name="targetType" class="select">
+                  <option value="invoice">Invoice</option>
+                  <option value="expense">Expense</option>
+                  <option value="project">Project / General</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="pay-target-id">Target record</label>
+                <select id="pay-target-id" name="targetId" class="select"></select>
+                <span id="allocation-balance-hint" class="field-hint"></span>
+              </div>
+              <div class="field">
+                <label for="pay-party">Counterparty</label>
+                <input id="pay-party" name="partyLabel" type="text" class="input" />
+              </div>
+              <div class="field">
+                <label for="pay-method">Method</label>
+                <select id="pay-method" name="method" class="select"></select>
+              </div>
+              <div class="field">
+                <label for="pay-date">Date</label>
+                <input id="pay-date" name="date" type="date" class="input" />
+              </div>
+              <div class="field">
+                <label for="pay-amount">Amount (AED)</label>
+                <input id="pay-amount" name="amount" type="number" min="0.01" step="0.01" class="input" required />
+              </div>
+              <div class="field">
+                <label for="pay-ref">Reference</label>
+                <input id="pay-ref" name="reference" type="text" class="input" />
+              </div>
+              <div class="field">
+                <label for="pay-project">Project</label>
+                <select id="pay-project" name="projectId" class="select"></select>
+              </div>
+              <div class="field" style="grid-column:1 / -1;">
+                <label for="pay-notes">Notes</label>
+                <textarea id="pay-notes" name="notes" rows="2" class="textarea"></textarea>
+              </div>
+            </div>
+            <div class="filter-group">
+              <button type="submit" class="btn btn-gold btn-sm">Save Payment</button>
+              <button id="cancel-payment-btn" type="button" class="btn btn-outline btn-sm">Cancel</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card">
+          <div id="payments-table"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toast-region"></div>
+  <script type="module" src="../js/modules/payments.js"></script>
+</body>
+</html>

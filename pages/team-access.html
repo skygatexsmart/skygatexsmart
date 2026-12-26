@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team Access &amp; Audit Log — Sky GateX Smart Business</title>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/forms.css" />
+  <link rel="stylesheet" href="../css/tables.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/print.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="app-shell">
+    <aside id="sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <div class="app-main">
+      <header id="navbar"></header>
+
+      <main id="main-content" class="app-content stack-lg">
+        <div class="dashboard-banner" role="note">
+          RBAC UI Preview Only: Role switching, invitations, and audit logs here are NOT enforced on the backend until Supabase RLS and server policies are deployed in Stage 17.
+        </div>
+
+        <section class="card toolbar-bar">
+          <div class="top-controls">
+            <select id="company-filter" class="select" aria-label="Filter members by company" style="width:auto;"></select>
+            <label style="display:flex;align-items:center;gap:0.4rem;font-size:0.875rem;">
+              Simulate Role:
+              <select id="simulated-role-select" class="select" style="width:auto;"></select>
+            </label>
+          </div>
+          <span id="active-role-preview" class="badge badge-info">Simulated Role View: Owner</span>
+        </section>
+
+        <section class="card stack-md">
+          <h2 style="margin:0;font-size:1.1rem;">Permission Matrix (Preview)</h2>
+          <div id="permissions-matrix-table"></div>
+        </section>
+
+        <section class="dashboard-grid-2">
+          <form id="invite-member-form" class="card stack-md" novalidate>
+            <h2 style="margin:0;font-size:1.1rem;">Invite Team Member (Preview)</h2>
+            <div class="field">
+              <label for="inv-name">Full name</label>
+              <input id="inv-name" name="name" type="text" class="input" />
+            </div>
+            <div class="field">
+              <label for="inv-email">Email *</label>
+              <input id="inv-email" name="email" type="email" class="input" required />
+            </div>
+            <div class="field">
+              <label for="inv-company">Company</label>
+              <select id="inv-company" name="companyId" class="select"></select>
+            </div>
+            <div class="field">
+              <label for="inv-role">Role</label>
+              <select id="inv-role" name="role" class="select"></select>
+            </div>
+            <button type="submit" class="btn btn-gold btn-sm">Prepare Invitation</button>
+          </form>
+
+          <section class="card stack-md">
+            <h2 style="margin:0;font-size:1.1rem;">Team Members</h2>
+            <div id="members-table"></div>
+          </section>
+        </section>
+
+        <section class="card stack-md">
+          <div class="toolbar-bar">
+            <h2 style="margin:0;font-size:1.1rem;">Audit Log (Read-Only Demo)</h2>
+            <input id="audit-search" type="search" class="input" placeholder="Filter actor, module, action..." style="width:240px;" />
+          </div>
+          <div id="audit-table"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toast-region"></div>
+  <script type="module" src="../js/modules/team-access.js"></script>
+</body>
+</html>
