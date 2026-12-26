@@ -1,10 +1,16 @@
-const REMEMBERED_EMAIL_KEY = 'skygatex_demo_remembered_email';
+import { getSupabaseClient, isSupabaseConfigured } from './supabase-client.js';
 
-/**
- * Supabase-ready authentication abstraction.
- * Stage 03 uses an explicit local demonstration mode and NEVER stores passwords
- * or issues real authentication tokens.
- */
+const REMEMBERED_EMAIL_KEY = 'skygatex_remembered_email';
+
+function siteUrl(relativePath) {
+  const base = `${window.location.origin}${window.location.pathname.replace(/\/pages\/[^/]*$/, '/')}`;
+  return new URL(relativePath, base).toString();
+}
+
+function supabaseError(error, fallback) {
+  return error?.message || fallback;
+}
+
 export function getRememberedEmail() {
   try {
     return window.localStorage.getItem(REMEMBERED_EMAIL_KEY) || '';
@@ -25,46 +31,72 @@ export function setRememberedEmail(email, enabled) {
   }
 }
 
-function isSupabaseConfigured() {
-  const env = import.meta.env || {};
-  return Boolean(env.VITE_SUPABASE_URL && env.VITE_SUPABASE_ANON_KEY);
-}
-
-export async function demoLogin({ email, rememberEmail }) {
+export async function login({ email, password, rememberEmail }) {
   setRememberedEmail(email, rememberEmail);
-  await new Promise((resolve) => window.setTimeout(resolve, 350));
+  if (!isSupabaseConfigured()) {
+    return { ok: false, message: 'Supabase is not configured for this deployment.' };
+  }
+  const { data, error } = await getSupabaseClient().auth.signInWithPassword({ email, password });
+  if (error) return { ok: false, message: supabaseError(error, 'Sign-in failed.') };
   return {
     ok: true,
-    mode: isSupabaseConfigured() ? 'demo-override' : 'demo-only',
-    message:
-      'Demonstration UI only: no session or backend authentication was created. Wire Supabase Auth in a later stage.'
+    mode: 'supabase',
+    session: data.session,
+    message: 'Signed in successfully.'
   };
 }
 
-export async function demoRegister({ fullName, companyName, email }) {
-  await new Promise((resolve) => window.setTimeout(resolve, 400));
+export async function register({ fullName, companyName, email, phone, password }) {
+  if (!isSupabaseConfigured()) {
+    return { ok: false, message: 'Supabase is not configured for this deployment.' };
+  }
+  const { data, error } = await getSupabaseClient().auth.signUp({
+    email,
+    password,
+    options: {
+      emailRedirectTo: siteUrl('pages/login.html'),
+      data: { full_name: fullName, company_name: companyName, phone }
+    }
+  });
+  if (error) return { ok: false, message: supabaseError(error, 'Registration failed.') };
+  if (!data.session) {
+    return {
+      ok: true,
+      mode: 'supabase',
+      message: 'Account created. Check your email to confirm your account before signing in.'
+    };
+  }
   return {
     ok: true,
-    mode: 'demo-only',
-    message: `Demonstration registration validated for ${fullName} (${companyName}, ${email}). No account was created.`
+    mode: 'supabase',
+    message: 'Account created successfully.'
   };
 }
 
-export async function demoRequestPasswordReset({ email }) {
-  await new Promise((resolve) => window.setTimeout(resolve, 300));
+export async function requestPasswordReset({ email }) {
+  if (!isSupabaseConfigured()) {
+    return { ok: false, message: 'Supabase is not configured for this deployment.' };
+  }
+  const { error } = await getSupabaseClient().auth.resetPasswordForEmail(email, {
+    redirectTo: siteUrl('pages/reset-password.html')
+  });
+  if (error) return { ok: false, message: supabaseError(error, 'Could not send reset email.') };
   return {
     ok: true,
-    mode: 'demo-only',
-    message: `Demonstration recovery notice for ${email}: no reset email was dispatched because backend auth is not connected.`
+    mode: 'supabase',
+    message: 'If an account exists for that email, a password reset link has been sent.'
   };
 }
 
-export async function demoConfirmPasswordReset() {
-  await new Promise((resolve) => window.setTimeout(resolve, 300));
+export async function confirmPasswordReset(password) {
+  if (!isSupabaseConfigured()) {
+    return { ok: false, message: 'Supabase is not configured for this deployment.' };
+  }
+  const { error } = await getSupabaseClient().auth.updateUser({ password });
+  if (error) return { ok: false, message: supabaseError(error, 'Could not update password.') };
   return {
     ok: true,
-    mode: 'demo-only',
-    message:
-      'Demonstration reset validated locally. No password was changed on any server.'
+    mode: 'supabase',
+    message: 'Password updated successfully.'
   };
 }

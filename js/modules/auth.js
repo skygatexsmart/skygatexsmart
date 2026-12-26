@@ -1,9 +1,9 @@
 import {
   getRememberedEmail,
-  demoLogin,
-  demoRegister,
-  demoRequestPasswordReset,
-  demoConfirmPasswordReset
+  login,
+  register,
+  requestPasswordReset,
+  confirmPasswordReset
 } from '../services/auth-service.js';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -73,7 +73,7 @@ function setSubmitting(form, isLoading) {
   if (!submitBtn) return;
   submitBtn.disabled = isLoading;
   submitBtn.dataset.originalLabel = submitBtn.dataset.originalLabel || submitBtn.textContent;
-  submitBtn.textContent = isLoading ? 'Validating (Demo)...' : submitBtn.dataset.originalLabel;
+  submitBtn.textContent = isLoading ? 'Please wait...' : submitBtn.dataset.originalLabel;
 }
 
 function initLoginForm(form, statusEl) {
@@ -113,8 +113,9 @@ function initLoginForm(form, statusEl) {
     }
 
     setSubmitting(form, true);
-    const result = await demoLogin({
+    const result = await login({
       email,
+      password,
       rememberEmail: Boolean(rememberInput?.checked)
     });
     setSubmitting(form, false);
@@ -183,7 +184,7 @@ function initRegisterForm(form, statusEl) {
     }
 
     setSubmitting(form, true);
-    const result = await demoRegister({ fullName, companyName, email });
+    const result = await register({ fullName, companyName, email, phone, password });
     setSubmitting(form, false);
     statusEl.textContent = result.message;
   });
@@ -201,7 +202,7 @@ function initForgotForm(form, statusEl) {
     }
     setFieldError(emailInput, '');
     setSubmitting(form, true);
-    const result = await demoRequestPasswordReset({ email });
+    const result = await requestPasswordReset({ email });
     setSubmitting(form, false);
     statusEl.textContent = result.message;
   });
@@ -232,7 +233,7 @@ function initResetForm(form, statusEl) {
     }
 
     setSubmitting(form, true);
-    const result = await demoConfirmPasswordReset();
+    const result = await confirmPasswordReset(password);
     setSubmitting(form, false);
     statusEl.textContent = result.message;
   });
