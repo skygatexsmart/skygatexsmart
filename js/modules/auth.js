@@ -120,6 +120,9 @@ function initLoginForm(form, statusEl) {
     });
     setSubmitting(form, false);
     statusEl.textContent = result.message;
+    if (result.ok) {
+      window.location.assign('./dashboard.html');
+    }
   });
 }
 
