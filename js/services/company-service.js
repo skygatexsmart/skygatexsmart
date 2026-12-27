@@ -1,4 +1,5 @@
 import { DEMO_COMPANIES } from '../data/demo-data.js';
+import { getSupabaseClient, isSupabaseConfigured } from './supabase-client.js';
 
 const COMPANY_STORAGE_KEY = 'skygatex_companies';
 
@@ -113,4 +114,57 @@ export function evaluateCompanyCompletion(company) {
   const completedCount = REQUIRED_COMPLETION_FIELDS.length - missing.length;
   const percent = Math.round((completedCount / REQUIRED_COMPLETION_FIELDS.length) * 100);
   return { percent, missing };
+}
+
+function mapSupabaseCompany(row) {
+  return {
+    id: row.id,
+    legalName: row.legal_name || '',
+    tradingName: row.trading_name || '',
+    category: row.category || '',
+    legalStructure: row.legal_structure || '',
+    tradeLicenceNumber: row.trade_license_no || '',
+    licensingAuthority: row.licensing_authority || '',
+    emirate: row.emirate || '',
+    address: row.address || '',
+    telephone: row.telephone || '',
+    email: row.email || '',
+    website: row.website || '',
+    currency: row.currency || 'AED',
+    financialYear: row.financial_year || 'Jan - Dec',
+    vatRegistered: row.vat_registered || 'No',
+    trn: row.trn || '',
+    invoicePrefix: row.invoice_prefix || 'INV-',
+    quotationPrefix: row.quotation_prefix || 'QTN-',
+    logoPreviewUrl: row.logo_preview_url || '',
+    logoFileName: row.logo_file_name || ''
+  };
+}
+
+export async function fetchSupabaseCompanies() {
+  if (!isSupabaseConfigured()) return { ok: false, error: 'Supabase is not configured.' };
+  const supabase = getSupabaseClient();
+  const { data: sessionData } = await supabase.auth.getSession();
+  if (!sessionData.session) return { ok: false, error: 'Please sign in to load companies.' };
+  const { data, error } = await supabase
+    .from('companies')
+    .select('*')
+    .order('created_at', { ascending: false });
+  if (error) return { ok: false, error: error.message };
+  return { ok: true, companies: (data || []).map(mapSupabaseCompany) };
+}
+
+export async function saveSupabaseCompany(record) {
+  if (!isSupabaseConfigured()) return { ok: false, error: 'Supabase is not configured.' };
+  const supabase = getSupabaseClient();
+  const { data: sessionData } = await supabase.auth.getSession();
+  if (!sessionData.session) return { ok: false, error: 'Please sign in to save companies.' };
+  const fn = record.id ? 'update_company' : 'create_company';
+  const args = record.id
+    ? { p_company_id: record.id, p_payload: record }
+    : { p_payload: record };
+  const { data, error } = await supabase.rpc(fn, args);
+  if (error) return { ok: false, error: error.message };
+  if (!record.id) return { ok: true, id: data };
+  return { ok: true, id: record.id };
 }

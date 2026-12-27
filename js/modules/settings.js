@@ -7,7 +7,9 @@ import {
   getSettingsState,
   updateProfileSettings,
   updatePreferencesSettings,
-  selectSubscriptionPlanPreview
+  selectSubscriptionPlanPreview,
+  fetchSupabasePreferences,
+  saveSupabasePreferences
 } from '../services/settings-service.js';
 
 function initSettingsModule() {
@@ -103,18 +105,20 @@ function initSettingsModule() {
     toast.show('Profile details updated in session memory.');
   });
 
-  prefsForm?.addEventListener('submit', (event) => {
+  prefsForm?.addEventListener('submit', async (event) => {
     event.preventDefault();
     const fd = new FormData(prefsForm);
     const theme = String(fd.get('theme') || 'light');
-    updatePreferencesSettings({
+    const preferences = {
       theme,
       defaultCurrency: String(fd.get('defaultCurrency') || 'AED'),
       fiscalYearStart: String(fd.get('fiscalYearStart') || 'January'),
       vatFilingFrequency: String(fd.get('vatFilingFrequency') || 'Quarterly (Demo)')
-    });
+    };
+    updatePreferencesSettings(preferences);
     applyTheme(theme);
-    toast.show('Workspace preferences applied.');
+    const result = await saveSupabasePreferences({ ...getSettingsState(), preferences });
+    toast.show(result.ok ? 'Workspace preferences saved to Supabase.' : result.error);
   });
 
   plansGrid?.addEventListener('click', (event) => {
@@ -126,7 +130,17 @@ function initSettingsModule() {
     toast.show(`Switched subscription preview to ${planId.toUpperCase()} (no charge processed).`);
   });
 
-  hydrateForms();
+  (async () => {
+    const result = await fetchSupabasePreferences();
+    if (result.ok && result.preferences) {
+      if (result.preferences.preferences) {
+        updatePreferencesSettings(result.preferences.preferences);
+        applyTheme(result.preferences.preferences.theme || 'light');
+      }
+      if (result.preferences.profile) updateProfileSettings(result.preferences.profile);
+    }
+    hydrateForms();
+  })();
 }
 
 initSettingsModule();

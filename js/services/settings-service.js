@@ -2,6 +2,8 @@
  * In-memory demonstration settings & subscription preview store.
  * No live billing gateway or card processing is connected.
  */
+import { getSupabaseClient, isSupabaseConfigured } from './supabase-client.js';
+
 const DEFAULT_SETTINGS = {
   profile: {
     fullName: 'Demo Workspace Owner',
@@ -69,4 +71,33 @@ export function selectSubscriptionPlanPreview(planId, billingCycle = '') {
   };
   persistSettings();
   return structuredClone(settingsState.subscription);
+}
+
+export async function fetchSupabasePreferences() {
+  if (!isSupabaseConfigured()) return { ok: false, error: 'Supabase is not configured.' };
+  const supabase = getSupabaseClient();
+  const { data: sessionData } = await supabase.auth.getSession();
+  if (!sessionData.session) return { ok: false, error: 'Please sign in to load settings.' };
+  const { data, error } = await supabase
+    .from('user_preferences')
+    .select('preferences')
+    .eq('user_id', sessionData.session.user.id)
+    .maybeSingle();
+  if (error) return { ok: false, error: error.message };
+  return { ok: true, preferences: data?.preferences || null };
+}
+
+export async function saveSupabasePreferences(preferences) {
+  if (!isSupabaseConfigured()) return { ok: false, error: 'Supabase is not configured.' };
+  const supabase = getSupabaseClient();
+  const { data: sessionData } = await supabase.auth.getSession();
+  if (!sessionData.session) return { ok: false, error: 'Please sign in to save settings.' };
+  const payload = {
+    user_id: sessionData.session.user.id,
+    preferences,
+    updated_at: new Date().toISOString()
+  };
+  const { error } = await supabase.from('user_preferences').upsert(payload).select();
+  if (error) return { ok: false, error: error.message };
+  return { ok: true };
 }

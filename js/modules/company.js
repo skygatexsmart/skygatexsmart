@@ -5,7 +5,9 @@ import {
   listCompanies,
   getCompanyById,
   upsertCompany,
-  evaluateCompanyCompletion
+  evaluateCompanyCompletion,
+  fetchSupabaseCompanies,
+  saveSupabaseCompany
 } from '../services/company-service.js';
 
 const STEP_COUNT = 4;
@@ -50,6 +52,7 @@ function initCompanyModule() {
 
   let activeStep = 1;
   let activeCompanyId = listCompanies()[0]?.id || '';
+  let supabaseCompanies = [];
   let draftLogoUrl = '';
   let draftLogoName = '';
 
@@ -82,11 +85,11 @@ function initCompanyModule() {
     }
   }
 
-  function populateSelector(selectedId) {
+  function populateSelector(selectedId, companiesOverride) {
     if (!selectorEl) return;
-    const companies = listCompanies();
+    const companies = companiesOverride || listCompanies();
     selectorEl.innerHTML = companies
-      .map((c) => `<option value="${c.id}" ${c.id === selectedId ? 'selected' : ''}>${c.legalName}</option>`)
+      .map((c) => `<option value="${c.id}" ${c.id === selectedId ? 'selected' : ''}>${c.legalName || c.name}</option>`)
       .join('');
   }
 
@@ -206,7 +209,7 @@ function initCompanyModule() {
     renderCompletionAndSummary(readFormValues());
   });
 
-  form?.addEventListener('submit', (event) => {
+  form?.addEventListener('submit', async (event) => {
     event.preventDefault();
     const values = readFormValues();
     if (!values.legalName) {
@@ -214,18 +217,30 @@ function initCompanyModule() {
       setStep(1);
       return;
     }
-    const saved = upsertCompany(values);
-    activeCompanyId = saved.id;
-    populateSelector(activeCompanyId);
-    renderCompletionAndSummary(saved);
-    if (statusEl) {
-      statusEl.textContent = `Saved "${saved.legalName}" successfully.`;
+    const result = await saveSupabaseCompany(values);
+    if (!result.ok) {
+      if (statusEl) statusEl.textContent = result.error;
+      toast.show(result.error);
+      return;
     }
-    toast.show('Company profile saved.');
+    const refreshed = await fetchSupabaseCompanies();
+    const saved = refreshed.ok
+      ? refreshed.companies.find((c) => c.id === (result.id || values.id)) || refreshed.companies[0]
+      : null;
+    if (saved) {
+      activeCompanyId = saved.id;
+      populateSelector(activeCompanyId, refreshed.companies);
+      fillForm(saved);
+      renderCompletionAndSummary(saved);
+    }
+    if (statusEl) {
+      statusEl.textContent = `Saved "${saved?.legalName || values.legalName}" successfully in Supabase.`;
+    }
+    toast.show('Company profile saved to Supabase.');
   });
 
   selectorEl?.addEventListener('change', () => {
-    const company = getCompanyById(selectorEl.value);
+    const company = supabaseCompanies.find((item) => item.id === selectorEl.value) || getCompanyById(selectorEl.value);
     if (company) {
       fillForm(company);
       setStep(1);
@@ -251,10 +266,32 @@ function initCompanyModule() {
     toast.show('Started new company onboarding draft.');
   });
 
-  const initial = listCompanies()[0];
-  populateSelector(initial?.id || '');
-  fillForm(initial);
-  setStep(1);
+  (async () => {
+    const result = await fetchSupabaseCompanies();
+    if (result.ok) {
+      supabaseCompanies = result.companies;
+      const initial = result.companies[0];
+      if (initial) {
+        populateSelector(initial.id, result.companies);
+        fillForm(initial);
+      } else {
+        activeCompanyId = '';
+        populateSelector('');
+        fillForm({
+          id: '',
+          legalName: '',
+          currency: 'AED',
+          financialYear: 'Jan - Dec',
+          vatRegistered: 'No',
+          invoicePrefix: 'INV-',
+          quotationPrefix: 'QTN-'
+        });
+      }
+    } else if (statusEl) {
+      statusEl.textContent = result.error;
+    }
+    setStep(1);
+  })();
 }
 
 initCompanyModule();
