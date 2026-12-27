@@ -115,6 +115,15 @@
   color: #FDE68A;
 }
 
+[data-theme="dark"] #navbar {
+  background: rgba(15, 23, 42, 0.96);
+  border-bottom-color: var(--color-border);
+}
+
+[data-theme="dark"] #sidebar {
+  background: #070C16;
+}
+
 .toolbar-bar {
   display: flex;
   flex-wrap: wrap;

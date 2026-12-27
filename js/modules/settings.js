@@ -1,5 +1,6 @@
 import { renderSidebar } from '../components/sidebar.js';
 import { renderNavbar } from '../components/navbar.js';
+import { applyWorkspaceTheme } from '../components/navbar.js';
 import { createToastManager } from '../components/toast.js';
 import { PLANS } from '../config/plans-config.js';
 import {
@@ -34,7 +35,7 @@ function initSettingsModule() {
   const currentPlanBadge = document.getElementById('current-plan-badge');
 
   function applyTheme(theme) {
-    document.documentElement.setAttribute('data-theme', theme === 'dark' ? 'dark' : 'light');
+    applyWorkspaceTheme(theme);
   }
 
   function hydrateForms() {

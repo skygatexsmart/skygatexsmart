@@ -1,6 +1,27 @@
 import { escapeHtml } from '../utils/sanitize.js';
 import { applyLocaleDirection } from '../utils/i18n-rtl.js';
 
+const THEME_STORAGE_KEY = 'skygatex_theme';
+
+export function applyWorkspaceTheme(theme) {
+  const normalized = theme === 'dark' ? 'dark' : 'light';
+  if (typeof document !== 'undefined') {
+    document.documentElement.setAttribute('data-theme', normalized);
+  }
+  try {
+    if (typeof window !== 'undefined') window.localStorage.setItem(THEME_STORAGE_KEY, normalized);
+  } catch {}
+  return normalized;
+}
+
+try {
+  if (typeof window === 'undefined') throw new Error('No window');
+  const savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
+  if (savedTheme === 'dark' || savedTheme === 'light') {
+    document.documentElement.setAttribute('data-theme', savedTheme);
+  }
+} catch {}
+
 export function renderNavbar(container, {
   title = 'Workspace',
   breadcrumbs = [],

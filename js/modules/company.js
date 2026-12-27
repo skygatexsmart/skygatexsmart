@@ -219,9 +219,9 @@ function initCompanyModule() {
     populateSelector(activeCompanyId);
     renderCompletionAndSummary(saved);
     if (statusEl) {
-      statusEl.textContent = `Saved "${saved.legalName}" in session memory (not persisted to localStorage or Supabase).`;
+      statusEl.textContent = `Saved "${saved.legalName}" successfully.`;
     }
-    toast.show('Company profile updated in session memory.');
+    toast.show('Company profile saved.');
   });
 
   selectorEl?.addEventListener('change', () => {

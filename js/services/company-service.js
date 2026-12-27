@@ -1,5 +1,7 @@
 import { DEMO_COMPANIES } from '../data/demo-data.js';
 
+const COMPANY_STORAGE_KEY = 'skygatex_companies';
+
 /**
  * In-memory demonstration company store.
  * Sensitive details (trade licence, TRN, contact records) are intentionally
@@ -28,7 +30,26 @@ const INITIAL_COMPANIES = DEMO_COMPANIES.map((base, idx) => ({
   logoFileName: ''
 }));
 
-let companiesState = structuredClone(INITIAL_COMPANIES);
+function loadCompanies() {
+  try {
+    if (typeof window === 'undefined') return structuredClone(INITIAL_COMPANIES);
+    const stored = window.localStorage.getItem(COMPANY_STORAGE_KEY);
+    if (stored) {
+      const parsed = JSON.parse(stored);
+      if (Array.isArray(parsed) && parsed.length) return parsed;
+    }
+  } catch {}
+  return structuredClone(INITIAL_COMPANIES);
+}
+
+let companiesState = loadCompanies();
+
+function persistCompanies() {
+  try {
+    if (typeof window === 'undefined') return;
+    window.localStorage.setItem(COMPANY_STORAGE_KEY, JSON.stringify(companiesState));
+  } catch {}
+}
 
 export function listCompanies() {
   return companiesState.map((c) => ({ ...c }));
@@ -60,6 +81,7 @@ export function upsertCompany(record) {
       companiesState.push(normalized);
     }
   }
+  persistCompanies();
   return { ...normalized };
 }
 

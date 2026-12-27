@@ -22,7 +22,27 @@ const DEFAULT_SETTINGS = {
   }
 };
 
-let settingsState = structuredClone(DEFAULT_SETTINGS);
+const SETTINGS_STORAGE_KEY = 'skygatex_settings';
+
+function loadSettings() {
+  try {
+    if (typeof window === 'undefined') return structuredClone(DEFAULT_SETTINGS);
+    const stored = window.localStorage.getItem(SETTINGS_STORAGE_KEY);
+    if (stored) {
+      return { ...structuredClone(DEFAULT_SETTINGS), ...JSON.parse(stored) };
+    }
+  } catch {}
+  return structuredClone(DEFAULT_SETTINGS);
+}
+
+let settingsState = loadSettings();
+
+function persistSettings() {
+  try {
+    if (typeof window === 'undefined') return;
+    window.localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(settingsState));
+  } catch {}
+}
 
 export function getSettingsState() {
   return structuredClone(settingsState);
@@ -30,11 +50,13 @@ export function getSettingsState() {
 
 export function updateProfileSettings(profile) {
   settingsState.profile = { ...settingsState.profile, ...profile };
+  persistSettings();
   return structuredClone(settingsState.profile);
 }
 
 export function updatePreferencesSettings(preferences) {
   settingsState.preferences = { ...settingsState.preferences, ...preferences };
+  persistSettings();
   return structuredClone(settingsState.preferences);
 }
 
@@ -45,5 +67,6 @@ export function selectSubscriptionPlanPreview(planId, billingCycle = '') {
     billingCycle: billingCycle || settingsState.subscription.billingCycle,
     status: 'Demonstration Preview (Not Billed)'
   };
+  persistSettings();
   return structuredClone(settingsState.subscription);
 }
