@@ -1,10 +1,98 @@
 import { CURRENCY_CODE, ILLUSTRATIVE_ANNUAL_FACTOR, PLANS_CONFIG } from '../config/plans-config.js';
 
+const LANDING_AR = {
+  'UAE Pre-Release: Project-based financial management for SMEs — demonstration build in progress.':
+    'الإصدار التجريبي المسبق في الإمارات: إدارة مالية قائمة على المشاريع للشركات الصغيرة والمتوسطة — نسخة تجريبية قيد التطوير.',
+  'Dismiss': 'إغلاق',
+  'Menu': 'القائمة',
+  'Home': 'الرئيسية',
+  'Features': 'الميزات',
+  'How It Works': 'كيف يعمل',
+  'Pricing': 'الأسعار',
+  'FAQ': 'الأسئلة الشائعة',
+  'Contact': 'اتصل بنا',
+  'Login': 'تسجيل الدخول',
+  'Get Started': 'ابدأ الآن',
+  'UAE SME Platform • AED Default': 'منصة للشركات الصغيرة والمتوسطة في الإمارات • الدرهم AED افتراضي',
+  'Manage Your Business Smarter.': 'أدِر أعمالك بذكاء أكبر.',
+  'Manage customers, projects, quotations, invoices, expenses, payments and profitability from one powerful business management platform designed for growing UAE businesses. Know where your project money is going and which projects are making or losing money.':
+    'أدِر العملاء والمشاريع وعروض الأسعار والفواتير والمصروفات والمدفوعات والربحية من منصة واحدة قوية لإدارة الأعمال مصممة للشركات الإماراتية المتنامية. اعرف أين تُنفق أموال مشاريعك وأي المشاريع تحقق ربحاً أو خسارة.',
+  'Request Trial Access (Planned)': 'طلب تجربة الوصول (مخطط)',
+  'Explore Features': 'استكشف الميزات',
+  'Project Profitability Snapshot': 'ملخص ربحية المشاريع',
+  'Demonstration Data': 'بيانات تجريبية',
+  'Total Revenue': 'إجمالي الإيرادات',
+  'Total Expenses': 'إجمالي المصروفات',
+  'Net Profit': 'صافي الربح',
+  'Active Projects': 'المشاريع النشطة',
+  'Outstanding Invoices': 'الفواتير المستحقة',
+  'Core Modules & Planned Capabilities': 'الوحدات الأساسية والإمكانات المخططة',
+  'Built around project-level cost visibility rather than standalone invoicing.': 'مصمم لرؤية التكاليف على مستوى المشروع بدلاً من الفوترة المنفصلة.',
+  'Project Management': 'إدارة المشاريع',
+  'Customer Management': 'إدارة العملاء',
+  'Quotations and Invoices': 'عروض الأسعار والفواتير',
+  'Expense Tracking': 'تتبع المصروفات',
+  'Payment Management': 'إدارة المدفوعات',
+  'Project Profitability': 'ربحية المشاريع',
+  'VAT Management': 'إدارة ضريبة القيمة المضافة',
+  'Business Reports': 'تقارير الأعمال',
+  'Future E-Invoicing Integration': 'تكامل الفوترة الإلكترونية المستقبلي',
+  'Built for UAE Commercial Sectors': 'مصمم للقطاعات التجارية الإماراتية',
+  'How It Works': 'كيف يعمل',
+  'Proposed Introductory Packages': 'الباقات التمهيدية المقترحة',
+  'Frequently Asked Questions': 'الأسئلة الشائعة',
+  'Contact Sky GateX Technology': 'تواصل مع سكاي جيت إكس تكنولوجي',
+  'Back to top': 'العودة للأعلى'
+};
+
+const landingOriginalText = new WeakMap();
+
+function translateLanding(locale) {
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach((node) => {
+    if (!landingOriginalText.has(node)) landingOriginalText.set(node, node.nodeValue);
+    const original = landingOriginalText.get(node);
+    const trimmed = original.trim();
+    if (locale === 'ar') {
+      const exact = LANDING_AR[trimmed];
+      if (exact) node.nodeValue = original.replace(trimmed, exact);
+    } else {
+      node.nodeValue = original;
+    }
+  });
+}
+
+function initLandingLanguage() {
+  const button = document.querySelector('[data-language-toggle]');
+  const saved = (() => {
+    try { return window.localStorage.getItem('skygatex_locale') || 'en'; } catch { return 'en'; }
+  })();
+  let locale = saved === 'ar' ? 'ar' : 'en';
+
+  const apply = (next) => {
+    locale = next === 'ar' ? 'ar' : 'en';
+    document.documentElement.setAttribute('lang', locale);
+    document.documentElement.setAttribute('dir', locale === 'ar' ? 'rtl' : 'ltr');
+    try { window.localStorage.setItem('skygatex_locale', locale); } catch {}
+    translateLanding(locale);
+    if (button) {
+      button.textContent = locale === 'ar' ? 'English' : 'العربية';
+      button.setAttribute('aria-pressed', String(locale === 'ar'));
+    }
+  };
+
+  button?.addEventListener('click', () => apply(locale === 'ar' ? 'en' : 'ar'));
+  apply(locale);
+}
+
 function formatAed(amount) {
   return `${CURRENCY_CODE} ${Number(amount).toFixed(2)}`;
 }
 
 export function initLandingPage() {
+  initLandingLanguage();
   const announcement = document.querySelector('[data-announcement]');
   const closeAnnouncementBtn = document.querySelector('[data-close-announcement]');
   if (announcement && closeAnnouncementBtn) {
@@ -53,6 +141,7 @@ export function initLandingPage() {
         </article>
       `;
     }).join('');
+    if (document.documentElement.getAttribute('lang') === 'ar') translateLanding('ar');
   }
 
   billingButtons.forEach((btn) => {

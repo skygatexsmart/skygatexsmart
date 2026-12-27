@@ -5,6 +5,12 @@ import {
   requestPasswordReset,
   confirmPasswordReset
 } from '../services/auth-service.js';
+import { applyLocaleDirection } from '../utils/i18n-rtl.js';
+
+try {
+  const savedLocale = window.localStorage.getItem('skygatex_locale');
+  if (savedLocale === 'ar' || savedLocale === 'en') applyLocaleDirection(savedLocale);
+} catch {}
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
